@@ -1,0 +1,83 @@
+---
+title: "Education & Training"
+---
+
+## Education
+
+::: {.entry}
+### B.Sc. (Ed) Agricultural Science (Honours)
+[Tai Solarin University of Education · 2021 – 2025 · CGPA 4.01/5.00]{.meta}
+
+**Relevant coursework:** Agricultural economics, field crop production, farmstead planning, plant breeding, farm and garden management, pasture and range management, livestock production (ruminant and non-ruminant), anatomy and physiology of farm animals, animal breeding and genetics, animal products and by-products, animal health, animal behaviour, and animal nutrition.
+:::
+
+::: {.entry}
+### Vocational Studies: Animal Husbandry (Rabbit Production)
+[Tai Solarin University of Education · 2021 – 2025]{.meta}
+
+**Relevant coursework:** Breeding of rabbits, health management, nutrition, housing and infrastructure.
+:::
+
+## Undergraduate research
+
+::: {.entry}
+### Effect of graded Roselle (*Hibiscus sabdariffa*) on the performance, blood profile and nutrient digestibility of weaner rabbits
+[Supervisor: Dr. A.S. Oyegunwa · Tai Solarin University of Education]{.meta}
+
+Explored natural, health-boosting alternatives to synthetic antibiotics in livestock feed. [Read more on the blog →](posts/roselle-rabbits/index.qmd)
+:::
+
+## Workshops, training & conferences
+
+::: {.entry}
+### NYSC 2026 Batch C Stream 1: In-camp SAED training (Agro-Allied)
+[Oct 2026]{.meta}
+Food processing, fish farming, feed production, poultry and piggery.
+:::
+
+::: {.entry}
+### Agrocentric Webinar, Precision Field Academy
+[Dec 2025]{.meta}
+"Relevance of Geographic Information System (GIS) in Agriculture" and "Bridging Youth Inclusion and Talent Gap Factor in Agriculture".
+:::
+
+::: {.entry}
+### 3rd International Online Conference on Agriculture (IOCAG)
+[Oct 22–24, 2025 · Virtual]{.meta}
+:::
+
+::: {.entry}
+### Nigeria Sustainable Agriculture Conference (NSAC)
+[Jul 2025 · Ikeja, Lagos (virtual attendee)]{.meta}
+*Sustaining Ecology for Food Production: The Role of Food Producers, Agri-investors, and Policy Makers*
+:::
+
+::: {.entry}
+### Africa Girls in Tech 7.0: Data Science & Machine Learning track, African Agility
+[Apr – Jul 2025]{.meta}
+
+- Gained hands-on experience in data analysis and machine learning with Python
+- Applied statistical and programming techniques to clean, analyse and visualise datasets
+- Built foundational skills in model building, data-driven decision-making and exploratory data analysis
+:::
+
+## Licences & certifications
+
+| Year | Certification |
+|------|---------------|
+| 2025 | Teaching licence, Teachers Registration Council of Nigeria (in progress) |
+| 2025 | Professional Qualifications Examination Integration (PQEI): Passed |
+| Aug 2025 | Flyer (United Kingdom): Drone and model aircraft |
+| Aug 2025 | The Recreational UAS Safety Test (TRUST) Certificate (USA) |
+| Sept 2025 | AI in Agriculture (Practical Introductory Course), Petiole Pro Academy, Udemy |
+
+## Awards & recognition
+
+- **2025:** Cowrywise Ambassador Award
+- **2025:** Senator Adeola Scholarship & Bursary Award
+
+## Professional societies
+
+- Teachers Registration Council of Nigeria: Member (2025)
+- National Association of Agricultural Students: Member (2025)
+- African Association for Precision Agriculture: Member (2025)

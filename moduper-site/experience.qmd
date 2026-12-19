@@ -1,0 +1,75 @@
+---
+title: "Experience"
+---
+
+## Farm & work experience
+
+::: {.entry}
+### Agricultural Intern (SIWES Program)
+[Lilburn Agro-Allied Limited, Ogun State, Nigeria · Nov 2022 – Jan 2023]{.meta}
+
+- Took part in setting up a greenhouse for pepper production
+- Monitored pepper crop growth and soil moisture, and applied insecticides and pesticides as needed
+- Carried out daily crop inspections and weeding
+- Assisted in poultry operations: feeding, watering, monthly pen cleaning, and giving vaccines and antibiotics to layers
+- Supported fish farming: feeding, and sorting fish by size to optimise growth conditions
+
+::: {.photos}
+![](images/gallery/greenhouse-care.jpg){fig-alt="Tending seedlings in the greenhouse"}
+![](images/gallery/greenhouse-pepper-fruit.jpg){fig-alt="Pepper plant setting fruit"}
+![](images/gallery/greenhouse-seedlings.jpg){fig-alt="Seedlings in poly bags"}
+:::
+:::
+
+## Volunteering
+
+::: {.entry}
+### Volunteer, Lagos Food Bank
+[Lagos, Nigeria · 2026 – present]{.meta}
+
+Supporting the Lagos Food Bank's work to get food to families and communities in need.
+
+::: {.photos}
+![](images/gallery/foodbank-volunteer.jpg){fig-alt="Volunteering with the Lagos Food Bank"}
+![](images/gallery/foodbank-venue.jpg){fig-alt="At a Lagos Food Bank venue"}
+![](images/gallery/community-event.jpg){fig-alt="With fellow volunteers"}
+:::
+:::
+
+## Teaching experience
+
+::: {.entry}
+### Agricultural Science Teacher (Teaching Practice)
+[Command Children School, Ilese, Ogun State, Nigeria · Sept 2024 – Feb 2025]{.meta}
+
+- Taught Basic Science to primary school pupils, using interactive methods to explain scientific concepts and spark interest
+- Delivered Vocational Studies lessons, guiding pupils in practical life skills and creative projects
+- Served as Assistant Class Teacher: kept attendance records, supervised pupils, and helped with classroom management and lesson planning
+
+::: {.photos}
+![](images/gallery/teaching-students.jpg){fig-alt="With her pupils"}
+![](images/gallery/teaching-school.jpg){fig-alt="Pupils and staff during teaching practice"}
+![](images/gallery/teaching-staff.jpg){fig-alt="With fellow teachers"}
+:::
+:::
+
+## Hackathon
+
+::: {.entry}
+### Girls in Tech Boot Camp and Hackathon
+[July 2024]{.meta}
+
+The team built **Take a Break**, a website and related tracks for people who want to improve their well-being and work-life balance. My role was to analyse data on how users interact with the application:
+
+- Worked with the AI specialist to improve the categorisation and transcription models
+- Made sure collected data was used to improve the user experience
+- Gave recommendations from the data analysis to the product owner and team
+- Created reports and visualisations to communicate findings to stakeholders
+:::
+
+## Oral presentation
+
+::: {.entry}
+### Needs for smart agriculture and automation in Nigeria's economy
+[Tai Solarin University of Education · April 23–24, 2025]{.meta}
+:::

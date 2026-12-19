@@ -1,0 +1,39 @@
+---
+# HOW TO WRITE A NEW POST
+# 1. Make a new folder inside "posts", e.g. posts/pepper-prices/
+# 2. Copy this file into it and rename it index.qmd
+# 3. Change the title, description, date and categories below, write your post,
+#    then run "quarto render" and push.
+# (Files starting with "_" are ignored, so this template never shows on the site.)
+title: "Your post title"
+description: "One sentence that appears on the blog list."
+date: 2027-01-15
+categories: [crops, data, nigeria]
+image: photo.jpg   # optional: a photo saved in the same folder, shown on the blog list
+---
+
+Write your post here in plain text. Use **bold**, *italics* and lists:
+
+- point one
+- point two
+
+![A caption for your photo](photo.jpg)
+
+## Adding an interactive chart (optional)
+
+Save your data as a CSV file in the post folder, e.g. `data.csv` with columns
+`month` and `price`. The block below draws a chart readers can hover over.
+It runs in the browser, so you don't need Python or R installed.
+
+```{ojs}
+//| echo: false
+data = FileAttachment("data.csv").csv({typed: true})
+Plot.plot({
+  marginLeft: 60,
+  y: {label: "Price (₦)", grid: true},
+  marks: [
+    Plot.line(data, {x: "month", y: "price", stroke: "#1f6b3a"}),
+    Plot.dot(data, {x: "month", y: "price", fill: "#1f6b3a", tip: true})
+  ]
+})
+```

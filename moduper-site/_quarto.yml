@@ -1,0 +1,38 @@
+project:
+  type: website
+  output-dir: docs
+  resources:
+    - images/
+
+website:
+  title: "Rashidat O. Tajudeen"
+  description: "Agricultural scientist and educator: crop, poultry, fish and rabbit production, and climate-smart farming."
+  site-url: "https://moduper.github.io"
+  navbar:
+    background: "#ffffff"
+    foreground: "#174f2b"
+    right:
+      - href: index.qmd
+        text: Home
+      - href: experience.qmd
+        text: Experience
+      - href: education.qmd
+        text: Education & Training
+      - href: skills.qmd
+        text: Skills
+      - href: gallery.qmd
+        text: Gallery
+      - href: blog.qmd
+        text: Blog
+      - href: contact.qmd
+        text: Contact
+      - icon: linkedin
+        href: https://www.linkedin.com/in/rashidat-tajudeen
+        aria-label: LinkedIn
+
+format:
+  html:
+    theme: [flatly, styles.scss]
+    toc: false
+    include-after-body: footer.html
+    page-layout: article

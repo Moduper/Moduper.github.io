@@ -1,0 +1,47 @@
+---
+title: "Roselle in rabbit feed: my undergraduate research"
+description: "What I studied, why natural feed additives matter, and where I want to take this work next."
+date: 2026-12-18
+categories: [livestock, research, rabbits]
+image: roselle.jpg
+---
+
+For my undergraduate research project, I studied how **graded levels of Roselle (*Hibiscus sabdariffa*)** in the diet affect the **performance, blood profile and nutrient digestibility of weaner rabbits**.
+
+The project was supervised by Dr. A.S. Oyegunwa in the Department of Agricultural Economics and Extension, Tai Solarin University of Education.
+
+![Dried Roselle prepared for the rabbit diets](roselle.jpg){fig-align="center" width="45%"}
+
+## Why Roselle?
+
+Antibiotics are often added to livestock feed to keep animals healthy and growing. Overusing synthetic antibiotics raises concerns about drug resistance and residues in the food we eat. My project explored a more sustainable option: using natural, health-boosting plant materials such as Roselle as alternatives to synthetic antibiotics in feed.
+
+## What the work involved
+
+The study compared rabbits fed diets with different (graded) levels of Roselle. We looked at three things:
+
+- **Performance:** how well the rabbits grew and used their feed
+- **Blood profile:** what their blood showed about their health
+- **Nutrient digestibility:** how well they digested the nutrients in each diet
+
+::: {layout-ncol=3}
+![A weaner rabbit during the trial](rabbit.jpg)
+
+![Samples sorted by treatment (T1–T4)](samples.jpg)
+
+![Feed ingredients drying](drying.jpg)
+:::
+
+## What I took away
+
+This project deepened my understanding of **monogastric nutrition**, the nutrition of animals with a single-chambered stomach, such as rabbits, pigs and poultry. It also sparked my interest in extending this kind of work to **ruminants** such as cattle, sheep and goats, whose digestive systems and nutritional needs are very different.
+
+## Where I want to go next
+
+I want to build practical, analytical and research skills for developing **environmentally sustainable ways to improve animal health, nutrition and productivity**, while reducing the environmental impact of livestock farming. I'm especially interested in:
+
+- field research trials on ruminant nutrition and feedstuff quality
+- hands-on methods that improve animal health and productivity
+- livestock systems that are climate-resilient and support food security
+
+Natural feed additives like Roselle are one small piece of a bigger goal: healthier animals, safer food, and farming that works for both farmers and the environment.

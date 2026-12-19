@@ -1,0 +1,56 @@
+---
+title: "Climate shocks and insecurity: two pressures on Nigeria's farms"
+description: "How changing weather and violence in farming areas are affecting what Nigerian farmers grow and what families eat, with sources you can check."
+date: 2026-12-18
+categories: [climate, food security, nigeria]
+image: pepper.jpg
+---
+
+Most of the food eaten in Nigeria is grown by smallholder farmers who depend on the rains. Two pressures are now hitting these farms at the same time: **a changing climate** and **insecurity in farming communities**. Each one alone makes farming harder. Together, they push more families into hunger.
+
+## The scale of the problem
+
+Every year, the **Cadre Harmonisé** analysis estimates how many people face acute food insecurity across West Africa. According to FAO's September 2026 country brief on Nigeria, nearly **36.3 million people (17% of the population analysed)** were in Crisis (Phase 3) or worse during the June–August 2026 lean season. About 2.1 million of them were in Emergency (Phase 4). The same period in 2025 had about 30.6 million people in Phase 3 or worse, so the situation got worse within a year ([FAO GIEWS, 2026](https://www.fao.org/giews/countrybrief/country.jsp?code=NGA)).
+
+The same brief names conflict, weather and prices as the main drivers ([FAO GIEWS, 2026](https://www.fao.org/giews/countrybrief/country.jsp?code=NGA)).
+
+## Pressure 1: a changing climate
+
+Nigerian farmers already notice the climate changing. A study of farm settlements in Badagry, Ikorodu and Epe in Lagos State surveyed 180 farmers and compared crop yields with weather records ([Tajudeen et al., 2022](https://doi.org/10.3390/foods11243987)):
+
+- **Maize** yields fell as temperatures rose. Yield was negatively correlated with both minimum and maximum temperature.
+- **81%** of farmers said pest and disease outbreaks seemed to be increasing.
+- Farmers coped with manure, chemicals, fertiliser and mixed cropping. Mulching, which helps keep soil moist and cool, was the least used.
+
+In 2026, dry spells hit crops in parts of the southwest and several northern states, and late rains affected some northeastern areas ([FAO GIEWS, 2026](https://www.fao.org/giews/countrybrief/country.jsp?code=NGA)). When rain comes late or stops in the middle of the season, a rain-fed farmer has few ways to save the crop.
+
+## Pressure 2: insecurity in farming areas
+
+Violence keeps farmers away from their fields. FAO reports that in several states, armed groups have **restricted access to farmland, imposed levies on farmers, and banned cultivation**. More than **3.7 million people** were internally displaced as of August 2026, about two-thirds of them in Borno State ([FAO GIEWS, 2026](https://www.fao.org/giews/countrybrief/country.jsp?code=NGA)).
+
+Research using national household survey data shows how this reaches the dinner table:
+
+- **Insurgency in the north:** households exposed to the Boko Haram conflict in the North-East and North-West relied more on coping strategies such as eating less or cheaper food, and spent a larger share of their budget on food. Households with stronger social safety nets were better protected ([Agwu, 2022](https://doi.org/10.1093/jae/ejac015)).
+- **Farmer–herder conflict:** farming households exposed to farmer–herder conflict ate less meat, fish, eggs and milk. Households that kept a wider mix of livestock were better able to maintain these foods ([Fadare et al., 2024](https://doi.org/10.1016/j.foodpol.2023.102586)).
+
+## When the two pressures meet
+
+Climate and insecurity feed into each other. Changes in rainfall, water and pasture can add to competition over land. Conflict then stops farmers from planting, harvesting or reaching markets, so they have less food and less money to recover from the next drought or flood. High prices make this worse: FAO reports that food inflation reached 20.3% in July 2026, and fertiliser prices rose sharply in early 2026, which is expected to reduce fertiliser use ([FAO GIEWS, 2026](https://www.fao.org/giews/countrybrief/country.jsp?code=NGA)).
+
+## What could help
+
+Some practical directions, drawing on the studies above:
+
+- **Climate-smart practices** such as mulching, improved and heat-tolerant varieties, and better water management
+- **Diversification**, which the conflict research found helps families keep eating well during hard times
+- **Safety nets** that protect households during shocks
+- **Security and peaceful resource sharing** so farmers can safely return to their land
+
+As an agricultural scientist, I believe farmers need both: the tools to adapt to a changing climate, and the safety to farm at all.
+
+## References
+
+- Agwu, G. A. (2022). The Boko Haram conflict and food insecurity: Does resilience capacity matter? *Journal of African Economies*, 32, 352–382. <https://doi.org/10.1093/jae/ejac015>
+- Fadare, O., Srinivasan, C., & Zanello, G. (2024). Livestock diversification mitigates the impact of farmer-herder conflicts on animal-source foods consumption in Nigeria. *Food Policy*, 122, 102586. <https://doi.org/10.1016/j.foodpol.2023.102586>
+- FAO GIEWS (2026). *Country Brief: Nigeria*, 16 September 2026. Food and Agriculture Organization of the United Nations. <https://www.fao.org/giews/countrybrief/country.jsp?code=NGA>
+- Tajudeen, T. T., Omotayo, A., Ogundele, F. O., & Rathbun, L. C. (2022). The effect of climate change on food crop production in Lagos State. *Foods*, 11(24), 3987. <https://doi.org/10.3390/foods11243987>

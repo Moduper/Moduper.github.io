@@ -1,0 +1,52 @@
+---
+pagetitle: "Rashidat O. Tajudeen | Agricultural Scientist"
+page-layout: full
+---
+
+```{=html}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="kicker">Agricultural science graduate · Educator · Volunteer</p>
+    <h1>Rashidat Oluwamodupe Tajudeen</h1>
+    <p>I grow food, teach young people where it comes from, and use data to understand farming better. My hands-on work spans greenhouse peppers, poultry, fish and rabbits, and I'm building toward sustainable, technology-driven farming across Nigeria and Africa.</p>
+    <p class="cta"><a class="btn btn-primary" href="experience.html">My experience</a> <a class="btn btn-outline-primary" href="blog.html">Read the blog</a></p>
+  </div>
+  <div class="hero-photo">
+    <img src="images/gallery/greenhouse-watering.jpg" alt="Rashidat watering young plants in a greenhouse">
+  </div>
+</section>
+
+<section class="facts">
+  <div><b>4.01<small>/5.00</small></b><span>B.Sc. (Ed) Agricultural Science, Tai Solarin University of Education</span></div>
+  <div><b>4</b><span>Production systems worked in: crops, poultry, fish and rabbits</span></div>
+  <div><b>2</b><span>Awards in 2025: Cowrywise Ambassador, Senator Adeola Scholarship</span></div>
+</section>
+```
+
+## From the field
+
+```{=html}
+<div class="strip">
+  <a href="gallery.html"><img src="images/gallery/greenhouse-pepper-fruit.jpg" alt="Pepper plant setting fruit"><span>Greenhouse</span></a>
+  <a href="gallery.html"><img src="images/gallery/lab-rabbit-pens.jpg" alt="Trial samples sorted by treatment"><span>Lab & farm</span></a>
+  <a href="gallery.html"><img src="images/gallery/teaching-students.jpg" alt="Rashidat with her pupils"><span>Teaching</span></a>
+  <a href="gallery.html"><img src="images/gallery/foodbank-volunteer.jpg" alt="Rashidat volunteering with the Lagos Food Bank"><span>Lagos Food Bank</span></a>
+</div>
+<p class="more"><a href="gallery.html">See the full gallery →</a></p>
+```
+
+## What I work on
+
+- **Crop production:** greenhouse pepper production, soil moisture monitoring, crop inspection, composting and irrigation setup
+- **Poultry and livestock:** feeding, brooding systems, vaccination of layers, feed formulation and rabbit husbandry
+- **Fish farming:** feeding and sorting fish by size to optimise growth
+- **Data and agri-tech:** Python for data analysis, GIS in agriculture, drones and AI in agriculture
+- **Teaching and community:** Basic Science and Vocational Studies for primary pupils, and volunteering with the Lagos Food Bank
+
+## Recent highlights
+
+- **2026:** Volunteering with the Lagos Food Bank
+- **2026:** NYSC SAED training in agro-allied enterprises (food processing, fish farming, feed production, poultry and piggery)
+- **2025:** Cowrywise Ambassador Award · Senator Adeola Scholarship & Bursary Award
+- **2025:** Oral presentation, *Needs for smart agriculture and automation in Nigeria's economy*
+- **2025:** Africa Girls in Tech 7.0, Data Science & Machine Learning track

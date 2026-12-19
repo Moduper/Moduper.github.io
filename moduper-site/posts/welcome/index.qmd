@@ -1,0 +1,10 @@
+---
+title: "Welcome to my blog"
+description: "What I'll be writing about here."
+date: 2026-12-18
+categories: [news]
+---
+
+Welcome! This is where I'll share notes on farming in Nigeria: what I learn on farms and in greenhouses, in the classroom, and while volunteering, along with quick insights from agricultural data.
+
+Thanks for reading.
