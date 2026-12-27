@@ -9,10 +9,11 @@ page-layout: full
     <p class="kicker">Agricultural science graduate · Educator · Volunteer</p>
     <h1>Rashidat Oluwamodupe Tajudeen</h1>
     <p>I grow food, teach young people where it comes from, and use data to understand farming better. My hands-on work spans greenhouse peppers, poultry, fish and rabbits, and I'm building toward sustainable, technology-driven farming across Nigeria and Africa.</p>
+    <p class="next">After my NYSC service year, I'm moving into the next chapter of my career. I'm looking for <b>scholarships and research or teaching assistantships</b> for postgraduate study in <b>animal biosciences</b>, with research on improving animal feed and health using natural plants for more sustainable livestock production.</p>
     <p class="cta"><a class="btn btn-primary" href="experience.html">My experience</a> <a class="btn btn-outline-primary" href="blog.html">Read the blog</a></p>
   </div>
   <div class="hero-photo">
-    <img src="images/gallery/greenhouse-watering.jpg" alt="Rashidat watering young plants in a greenhouse">
+    <img src="images/gallery/headshot.jpg" alt="Portrait of Rashidat Oluwamodupe Tajudeen">
   </div>
 </section>
 
@@ -45,7 +46,7 @@ page-layout: full
 
 ## Recent highlights
 
-- **2026:** Volunteering with the Lagos Food Bank
+- **2026:** Volunteering with the Lagos Food Bank (11 distribution and outreach events, Jul–Dec)
 - **2026:** NYSC SAED training in agro-allied enterprises (food processing, fish farming, feed production, poultry and piggery)
 - **2025:** Cowrywise Ambassador Award · Senator Adeola Scholarship & Bursary Award
 - **2025:** Oral presentation, *Needs for smart agriculture and automation in Nigeria's economy*

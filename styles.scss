@@ -28,14 +28,18 @@ h3 { font-size: 1.12rem; font-weight: 600; margin-bottom: .1rem; color: #222; }
 
 /* Footer */
 .site-footer { background: $green-dark; color: #fff; margin-top: 4rem; padding: 2.2rem 1rem 1rem; }
-.site-footer .cols { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.site-footer .cols { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1.2fr); gap: 2rem; align-items: start; }
+.site-footer .brand { display: flex; align-items: center; gap: .9rem; }
+.site-footer .brand img { flex: none; }
+.site-footer .brand-name { display: block; font-size: 1.6rem; font-weight: 700; color: #fff; line-height: 1.1; }
+.site-footer .brand-tag { display: block; font-size: .9rem; color: #b9d3c0; margin-top: .2rem; }
 .site-footer h5 { color: #fff; font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: .7rem; }
 .site-footer a { color: #e3efe6; text-decoration: none; }
 .site-footer a:hover { color: #fff; text-decoration: underline; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; }
 .site-footer li { margin: .3rem 0; color: #e3efe6; }
 .site-footer .copy { text-align: center; font-size: .85rem; color: #b9d3c0; margin-top: 1.8rem; border-top: 1px solid rgba(255,255,255,.15); padding-top: .8rem; }
-@media (max-width: 640px) { .site-footer .cols { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .site-footer .cols { grid-template-columns: 1fr; } }
 
 /* ---------- Home ---------- */
 .hero { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 3rem; align-items: center; max-width: 1140px; margin: 2rem auto 2.5rem; }
@@ -43,7 +47,7 @@ h3 { font-size: 1.12rem; font-weight: 600; margin-bottom: .1rem; color: #222; }
 .hero h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.08; color: $green-dark; font-weight: 700; margin-bottom: 1rem; }
 .hero-copy p { font-size: 1.12rem; }
 .hero .cta { margin-top: 1.5rem; }
-.hero-photo img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 6px; }
+.hero-photo img { width: 100%; aspect-ratio: 1/1; object-fit: cover; object-position: center top; border-radius: 6px; }
 @media (max-width: 800px) { .hero { grid-template-columns: 1fr; gap: 1.5rem; } .hero-photo img { aspect-ratio: 4/3; } }
 
 .facts { max-width: 1140px; margin: 0 auto 1rem; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-top: 1px solid #dfe9e2; border-bottom: 1px solid #dfe9e2; }
@@ -65,7 +69,7 @@ h3 { font-size: 1.12rem; font-weight: 600; margin-bottom: .1rem; color: #222; }
 /* ---------- Photos inside entries ---------- */
 .photos { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .6rem; margin-top: 1rem; }
 .photos p { margin: 0; display: contents; }
-.photos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+.photos img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 20%; border-radius: 4px; }
 .photos figure, .photos .quarto-figure { margin: 0; }
 
 /* ---------- Gallery ---------- */
@@ -74,7 +78,7 @@ h3 { font-size: 1.12rem; font-weight: 600; margin-bottom: .1rem; color: #222; }
 .filters button.on, .filters button:hover { background: $green; color: #fff; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: .8rem; }
 .tile { position: relative; padding: 0; border: 0; background: none; overflow: hidden; border-radius: 6px; cursor: zoom-in; text-align: left; }
-.tile img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; transition: transform .4s; }
+.tile img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 20%; display: block; transition: transform .4s; }
 .tile:hover img, .tile:focus-visible img { transform: scale(1.05); }
 .tile span { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.6rem .8rem .6rem; color: #fff; font-size: .92rem; background: linear-gradient(transparent, rgba(0,0,0,.65)); opacity: 0; transition: opacity .3s; }
 .tile:hover span, .tile:focus-visible span { opacity: 1; }
@@ -91,3 +95,34 @@ h3 { font-size: 1.12rem; font-weight: 600; margin-bottom: .1rem; color: #222; }
 .lb-next { right: .3rem; top: 50%; transform: translateY(-50%); }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Navbar logo */
+.navbar-brand .navbar-logo { height: 46px; max-height: 46px; width: 46px; margin-right: .35rem; }
+.navbar-brand .navbar-title { font-weight: 700; font-size: 1.35rem; color: $green-dark; }
+
+/* ---------- Food Price Watch ---------- */
+.fpw { margin: 1rem 0 2.5rem; }
+.fpw-head h2 { margin-top: 0; }
+.fpw-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.2rem; }
+@media (max-width: 860px) { .fpw-grid { grid-template-columns: 1fr; } }
+.fpw-card { border: 1px solid #dfe9e2; border-radius: 8px; padding: 1.1rem 1.2rem .8rem; background: #fff; min-width: 0; }
+.fpw-title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem; }
+.fpw-title h3 { margin: 0; font-size: 1.08rem; color: $green-dark; }
+.fpw-title select { font-size: 16px; min-height: 40px; border: 1px solid $green; border-radius: 6px; padding: .2rem .5rem; color: $green-dark; background: #fff; max-width: 100%; }
+.fpw-stat { margin: .7rem 0 .3rem; min-height: 2.4rem; }
+.fpw-stat .big { font-size: 1.9rem; font-weight: 700; color: $green; margin-right: .25rem; }
+.fpw-stat .chg { display: block; font-size: .92rem; color: #555; }
+.fpw-stat .up { color: #b23b2a; font-weight: 600; }
+.fpw-stat .down { color: $green; font-weight: 600; }
+.fpw-stat .pending { color: #666; font-style: italic; }
+.fpw-chart { position: relative; width: 100%; min-height: 10px; }
+.fpw-chart svg { display: block; max-width: 100%; touch-action: pan-y; }
+.fpw-chart text { font-size: 11px; fill: #666; }
+.fpw-chart .g { stroke: #eef2ef; }
+.fpw-chart .ln { fill: none; stroke: $green; stroke-width: 2.4; }
+.fpw-chart .cur { stroke: #9bb8a3; stroke-dasharray: 3 3; }
+.fpw-chart .dot { fill: $green; stroke: #fff; stroke-width: 2; }
+.fpw-chart .tip { position: absolute; background: $green-dark; color: #fff; font-size: .85rem; padding: .3rem .55rem; border-radius: 5px; pointer-events: none; width: 110px; text-align: center; line-height: 1.3; }
+.fpw-src { font-size: .82rem; color: #666; margin: .5rem 0 0; }
+
+.hero .next { border-left: 4px solid $green; padding: .5rem 0 .5rem .9rem; background: #f3f8f4; border-radius: 0 6px 6px 0; font-size: 1.02rem; }

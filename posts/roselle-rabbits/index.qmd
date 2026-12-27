@@ -29,7 +29,23 @@ The study compared rabbits fed diets with different (graded) levels of Roselle. 
 
 ![Samples sorted by treatment (T1–T4)](samples.jpg)
 
-![Feed ingredients drying](drying.jpg)
+![Drying formulated feeds](drying.jpg)
+:::
+
+## The feed ingredients
+
+These are some of the ingredients used to formulate the experimental diets.
+
+::: {layout-ncol=3}
+![](feed-ingredient-2.jpg)
+
+![](feed-ingredient-3.jpg)
+
+![](feed-ingredient-4.jpg)
+
+![](feed-ingredient-1.jpg)
+
+![](feed-ingredient-5.jpg)
 :::
 
 ## What I took away

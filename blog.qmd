@@ -11,4 +11,130 @@ listing:
 page-layout: full
 ---
 
+```{=html}
+<section class="fpw" id="fpw">
+  <div class="fpw-head">
+    <h2>Food Price Watch</h2>
+    <p>How food prices are moving in Nigeria and around the world. The data updates automatically every week from official sources.</p>
+  </div>
+
+  <div class="fpw-grid">
+    <div class="fpw-card">
+      <div class="fpw-title">
+        <h3>Nigeria: retail market prices</h3>
+        <select id="ngSel" aria-label="Choose a food item"></select>
+      </div>
+      <div class="fpw-stat" id="ngStat"></div>
+      <div class="fpw-chart" id="ngChart"></div>
+      <p class="fpw-src" id="ngSrc"></p>
+    </div>
+
+    <div class="fpw-card">
+      <div class="fpw-title">
+        <h3>World: FAO Food Price Index</h3>
+        <select id="wSel" aria-label="Choose an index">
+        </select>
+      </div>
+      <div class="fpw-stat" id="wStat"></div>
+      <div class="fpw-chart" id="wChart"></div>
+      <p class="fpw-src" id="wSrc"></p>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const fmtMonth = m => new Date(m + "-15").toLocaleDateString("en-GB", {month: "short", year: "numeric"});
+const naira = v => "₦" + Math.round(v).toLocaleString("en-NG");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function change(pts, back) {
+  if (pts.length <= back) return "";
+  const a = pts[pts.length - 1 - back][1], b = pts[pts.length - 1][1];
+  if (a == null || b == null || !a) return "";
+  const pc = (b - a) / a * 100, up = pc >= 0;
+  return `<span class="${up ? "up" : "down"}">${up ? "▲" : "▼"} ${Math.abs(pc).toFixed(1)}%</span>`;
+}
+
+function lineChart(el, pts, fmt) {
+  const draw = () => {
+    const W = el.clientWidth || 500, H = 230, L = 58, R = 12, T = 12, B = 28;
+    const good = pts.filter(p => p[1] != null);
+    if (!good.length) { el.innerHTML = ""; return; }
+    const ys = good.map(p => p[1]);
+    let lo = Math.min(...ys), hi = Math.max(...ys); const pad = (hi - lo) * 0.08 || hi * 0.05 || 1; lo -= pad; hi += pad;
+    const x = i => L + (W - L - R) * (good.length === 1 ? 0.5 : i / (good.length - 1));
+    const y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+    const path = good.map((p, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p[1]).toFixed(1)).join("");
+    let ticks = "";
+    for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4;
+      ticks += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="g"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${esc(fmt(v))}</text>`; }
+    const step = Math.max(1, Math.ceil(good.length / Math.max(2, Math.floor((W - L) / 90))));
+    for (let i = 0; i < good.length; i += step)
+      ticks += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${esc(fmtMonth(good[i][0]))}</text>`;
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Price trend chart">${ticks}
+      <path d="${path}" class="ln"/><line class="cur" y1="${T}" y2="${H - B}" style="display:none"/><circle class="dot" r="4" style="display:none"/></svg>
+      <div class="tip" style="display:none"></div>`;
+    const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), cur = svg.querySelector(".cur"), dot = svg.querySelector(".dot");
+    const move = e => {
+      const r = svg.getBoundingClientRect(), px = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+      let i = Math.round((px - L) / ((W - L - R) / Math.max(1, good.length - 1)));
+      i = Math.max(0, Math.min(good.length - 1, i));
+      const p = good[i];
+      cur.setAttribute("x1", x(i)); cur.setAttribute("x2", x(i)); cur.style.display = "";
+      dot.setAttribute("cx", x(i)); dot.setAttribute("cy", y(p[1])); dot.style.display = "";
+      tip.innerHTML = `<b>${esc(fmt(p[1]))}</b><br>${esc(fmtMonth(p[0]))}`;
+      tip.style.display = ""; tip.style.left = Math.min(W - 110, Math.max(0, x(i) - 50)) + "px"; tip.style.top = Math.max(0, y(p[1]) - 58) + "px";
+    };
+    svg.addEventListener("mousemove", move); svg.addEventListener("touchstart", move, {passive: true});
+    svg.addEventListener("mouseleave", () => { tip.style.display = cur.style.display = dot.style.display = "none"; });
+  };
+  draw();
+  if (!el._ro) { el._ro = new ResizeObserver(() => draw()); el._ro.observe(el); }
+  el._redraw = draw;
+}
+
+/* World: FAO Food Price Index */
+fetch("data/ffpi.json").then(r => r.json()).then(d => {
+  const sel = document.getElementById("wSel");
+  sel.innerHTML = d.columns.slice(1).map((c, i) => `<option value="${i + 1}">${esc(c)}</option>`).join("");
+  const show = () => {
+    const col = +sel.value, pts = d.rows.slice(-60).map(r => [r[0], r[col]]);
+    const last = pts[pts.length - 1];
+    document.getElementById("wStat").innerHTML =
+      `<span class="big">${last[1].toFixed(1)}</span> points in ${esc(fmtMonth(last[0]))} ` +
+      `<span class="chg">${change(pts, 1)} vs last month · ${change(pts, 12)} vs a year ago</span>`;
+    lineChart(document.getElementById("wChart"), pts, v => v.toFixed(0));
+  };
+  sel.addEventListener("change", show); show();
+  document.getElementById("wSrc").innerHTML =
+    `Source: <a href="${esc(d.source_url)}" target="_blank" rel="noopener">${esc(d.source)}</a>. Last 5 years shown. Data checked ${esc(d.updated)}.`;
+}).catch(() => { document.getElementById("wStat").textContent = "World price data could not be loaded right now."; });
+
+/* Nigeria: WFP retail prices */
+fetch("data/nigeria_prices.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+  const names = Object.keys(d.series), sel = document.getElementById("ngSel");
+  sel.innerHTML = names.map(n => `<option>${esc(n)}</option>`).join("");
+  const pref = names.find(n => /^maize/i.test(n)) || names[0]; sel.value = pref;
+  const show = () => {
+    const pts = d.series[sel.value].slice(-36), last = pts[pts.length - 1];
+    document.getElementById("ngStat").innerHTML =
+      `<span class="big">${naira(last[1])}</span> in ${esc(fmtMonth(last[0]))} ` +
+      `<span class="chg">${change(pts, 1)} vs previous month · ${change(pts, 12)} vs a year earlier</span>`;
+    lineChart(document.getElementById("ngChart"), pts, naira);
+  };
+  sel.addEventListener("change", show); show();
+  document.getElementById("ngSrc").innerHTML =
+    `${esc(d.note)} Source: <a href="${esc(d.source_url)}" target="_blank" rel="noopener">${esc(d.source)}</a>. Last 3 years shown. Data checked ${esc(d.updated)}.`;
+}).catch(() => {
+  document.getElementById("ngSel").style.display = "none";
+  document.getElementById("ngStat").innerHTML = `<span class="pending">Nigeria market prices will appear here after the first weekly data update.</span>`;
+  document.getElementById("ngSrc").innerHTML = `Source: WFP market monitoring, via the <a href="https://data.humdata.org/dataset/wfp-food-prices-for-nigeria" target="_blank" rel="noopener">Humanitarian Data Exchange</a>.`;
+});
+}
+</script>
+```
+
+## Latest posts
+
 Notes on farming in Nigeria, lessons from the field and the classroom, and quick insights from agricultural data.

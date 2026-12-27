@@ -3,12 +3,17 @@ project:
   output-dir: docs
   resources:
     - images/
+    - data/
 
 website:
   title: "Rashidat O. Tajudeen"
   description: "Agricultural scientist and educator: crop, poultry, fish and rabbit production, and climate-smart farming."
   site-url: "https://moduper.github.io"
+  favicon: images/brand/logo.svg
   navbar:
+    logo: images/brand/logo.svg
+    logo-alt: "Modupe logo: a rabbit with a leaf ear"
+    title: "Modupe"
     background: "#ffffff"
     foreground: "#174f2b"
     right:

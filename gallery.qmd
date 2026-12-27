@@ -3,7 +3,7 @@ title: "Gallery"
 page-layout: full
 ---
 
-Moments from the greenhouse, the lab and farm, the classroom, and the Lagos Food Bank. Click a photo to see it larger.
+Moments from the greenhouse, the lab and farm, the classroom, the Lagos Food Bank and NYSC camp. Click a photo to see it larger.
 
 ```{=html}
 <div class="filters" id="filters"></div>
@@ -21,22 +21,44 @@ Moments from the greenhouse, the lab and farm, the classroom, and the Lagos Food
 const photos = [
   ["greenhouse-watering","greenhouse","Watering young plants in the greenhouse"],
   ["greenhouse-pepper-fruit","greenhouse","A pepper plant setting fruit"],
-  ["greenhouse-care","greenhouse","Tending seedlings in the greenhouse"],
-  ["greenhouse-seedlings","greenhouse","Seedlings growing in poly bags"],
+  ["greenhouse-care","greenhouse","Tending to fruiting bell pepper"],
+  ["greenhouse-seedlings","greenhouse","Bell pepper growing in poly bags"],
   ["greenhouse-young-plant","greenhouse","A young plant ready for transplanting"],
   ["lab-farm-coat","lab","On the university farm"],
   ["lab-rabbit-pens","lab","Trial samples sorted by treatment (T1–T4)"],
   ["lab-rabbit","lab","A rabbit in its pen during the trial"],
   ["lab-hibiscus","lab","Dried hibiscus prepared for rabbit feed"],
-  ["lab-drying-trays","lab","Feed ingredients drying on trays"],
+  ["lab-drying-trays","lab","Drying formulated feeds"],
+  ["feed-ingredient-2","lab","An ingredient used in formulating the feeds"],
+  ["feed-ingredient-3","lab","An ingredient used in formulating the feeds"],
+  ["feed-ingredient-4","lab","An ingredient used in formulating the feeds"],
+  ["feed-ingredient-1","lab","A labelled feed ingredient sample"],
+  ["feed-ingredient-5","lab","An ingredient used in formulating the feeds"],
   ["teaching-students","teaching","With my pupils"],
   ["teaching-school","teaching","Pupils and staff during teaching practice"],
-  ["teaching-staff","teaching","With fellow teachers"],
+  ["teaching-staff","teaching","With fellow student teachers"],
   ["foodbank-volunteer","foodbank","Volunteering with the Lagos Food Bank"],
+  ["foodbank-sagbokoji-jetty","foodbank","Arriving at Sagbokoji Jetty for a food distribution outreach"],
+  ["foodbank-jetty-outreach","foodbank","At the waterfront during the Sagbokoji outreach"],
+  ["foodbank-boxes","foodbank","Food boxes ready for distribution"],
+  ["foodbank-handing-out","foodbank","Handing out food boxes"],
+  ["foodbank-distribution","foodbank","Volunteers at a food distribution"],
+  ["foodbank-recipient","foodbank","A community member receiving a food box"],
+  ["foodbank-waterfront","foodbank","On the jetty during an outreach"],
   ["foodbank-venue","foodbank","At a Lagos Food Bank venue"],
-  ["community-event","foodbank","With fellow volunteers at a community event"]
+  ["community-event","foodbank","With fellow volunteers at a community event"],
+  ["nysc-rope-net","nysc","Rope net climb, NYSC orientation camp, Issele-Uku, Delta State"],
+  ["nysc-balance-beam","nysc","Balance beam drill at NYSC camp"],
+  ["nysc-tunnel","nysc","Coming through the tunnel on the obstacle course"],
+  ["nysc-tunnel-crawl","nysc","Tunnel crawl drill"],
+  ["nysc-wall","nysc","Climbing the wall obstacle"],
+  ["nysc-low-crawl","nysc","Low crawl under the wire"],
+  ["nysc-rope-climb","nysc","Rope climb drill"],
+  ["nysc-balance-arms","nysc","Balance drill on the obstacle course"],
+  ["nysc-balance-sky","nysc","Keeping balance on the high beam"],
+  ["nysc-camp-backdrop","nysc","At NYSC Delta State Camp, Issele-Uku"]
 ];
-const labels = {all:"All", greenhouse:"Greenhouse", lab:"Lab & farm", teaching:"Teaching", foodbank:"Lagos Food Bank"};
+const labels = {all:"All", greenhouse:"Greenhouse", lab:"Lab & farm", teaching:"Teaching", foodbank:"Lagos Food Bank", nysc:"NYSC camp"};
 const grid = document.getElementById("grid"), filters = document.getElementById("filters");
 let shown = photos, cur = 0;
 

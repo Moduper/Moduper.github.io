@@ -36,6 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./images/brand/logo.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-listing/list.min.js"></script>
 <script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
@@ -48,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-5388d1eb42795bb8755938c0db08bdfc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-bbcbb37d9e7c5b95ac9d78680b09093c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -139,8 +140,12 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./images/brand/logo.svg" alt="Modupe logo: a rabbit with a leaf ear" class="navbar-logo light-content">
+    <img src="./images/brand/logo.svg" alt="Modupe logo: a rabbit with a leaf ear" class="navbar-logo dark-content">
+    </a>
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Rashidat O. Tajudeen</span>
+    <span class="navbar-title">Modupe</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -217,10 +222,134 @@ window.Quarto = {
 </header>
 
 
+<section class="fpw" id="fpw">
+  <div class="fpw-head">
+    <h2 class="anchored">Food Price Watch</h2>
+    <p>How food prices are moving in Nigeria and around the world. The data updates automatically every week from official sources.</p>
+  </div>
+
+  <div class="fpw-grid">
+    <div class="fpw-card">
+      <div class="fpw-title">
+        <h3 class="anchored">Nigeria: retail market prices</h3>
+        <select id="ngSel" aria-label="Choose a food item"></select>
+      </div>
+      <div class="fpw-stat" id="ngStat"></div>
+      <div class="fpw-chart" id="ngChart"></div>
+      <p class="fpw-src" id="ngSrc"></p>
+    </div>
+
+    <div class="fpw-card">
+      <div class="fpw-title">
+        <h3 class="anchored">World: FAO Food Price Index</h3>
+        <select id="wSel" aria-label="Choose an index">
+        </select>
+      </div>
+      <div class="fpw-stat" id="wStat"></div>
+      <div class="fpw-chart" id="wChart"></div>
+      <p class="fpw-src" id="wSrc"></p>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const fmtMonth = m => new Date(m + "-15").toLocaleDateString("en-GB", {month: "short", year: "numeric"});
+const naira = v => "₦" + Math.round(v).toLocaleString("en-NG");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function change(pts, back) {
+  if (pts.length <= back) return "";
+  const a = pts[pts.length - 1 - back][1], b = pts[pts.length - 1][1];
+  if (a == null || b == null || !a) return "";
+  const pc = (b - a) / a * 100, up = pc >= 0;
+  return `<span class="${up ? "up" : "down"}">${up ? "▲" : "▼"} ${Math.abs(pc).toFixed(1)}%</span>`;
+}
+
+function lineChart(el, pts, fmt) {
+  const draw = () => {
+    const W = el.clientWidth || 500, H = 230, L = 58, R = 12, T = 12, B = 28;
+    const good = pts.filter(p => p[1] != null);
+    if (!good.length) { el.innerHTML = ""; return; }
+    const ys = good.map(p => p[1]);
+    let lo = Math.min(...ys), hi = Math.max(...ys); const pad = (hi - lo) * 0.08 || hi * 0.05 || 1; lo -= pad; hi += pad;
+    const x = i => L + (W - L - R) * (good.length === 1 ? 0.5 : i / (good.length - 1));
+    const y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+    const path = good.map((p, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p[1]).toFixed(1)).join("");
+    let ticks = "";
+    for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4;
+      ticks += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="g"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${esc(fmt(v))}</text>`; }
+    const step = Math.max(1, Math.ceil(good.length / Math.max(2, Math.floor((W - L) / 90))));
+    for (let i = 0; i < good.length; i += step)
+      ticks += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${esc(fmtMonth(good[i][0]))}</text>`;
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Price trend chart">${ticks}
+      <path d="${path}" class="ln"/><line class="cur" y1="${T}" y2="${H - B}" style="display:none"/><circle class="dot" r="4" style="display:none"/></svg>
+      <div class="tip" style="display:none"></div>`;
+    const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), cur = svg.querySelector(".cur"), dot = svg.querySelector(".dot");
+    const move = e => {
+      const r = svg.getBoundingClientRect(), px = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+      let i = Math.round((px - L) / ((W - L - R) / Math.max(1, good.length - 1)));
+      i = Math.max(0, Math.min(good.length - 1, i));
+      const p = good[i];
+      cur.setAttribute("x1", x(i)); cur.setAttribute("x2", x(i)); cur.style.display = "";
+      dot.setAttribute("cx", x(i)); dot.setAttribute("cy", y(p[1])); dot.style.display = "";
+      tip.innerHTML = `<b>${esc(fmt(p[1]))}</b><br>${esc(fmtMonth(p[0]))}`;
+      tip.style.display = ""; tip.style.left = Math.min(W - 110, Math.max(0, x(i) - 50)) + "px"; tip.style.top = Math.max(0, y(p[1]) - 58) + "px";
+    };
+    svg.addEventListener("mousemove", move); svg.addEventListener("touchstart", move, {passive: true});
+    svg.addEventListener("mouseleave", () => { tip.style.display = cur.style.display = dot.style.display = "none"; });
+  };
+  draw();
+  if (!el._ro) { el._ro = new ResizeObserver(() => draw()); el._ro.observe(el); }
+  el._redraw = draw;
+}
+
+/* World: FAO Food Price Index */
+fetch("data/ffpi.json").then(r => r.json()).then(d => {
+  const sel = document.getElementById("wSel");
+  sel.innerHTML = d.columns.slice(1).map((c, i) => `<option value="${i + 1}">${esc(c)}</option>`).join("");
+  const show = () => {
+    const col = +sel.value, pts = d.rows.slice(-60).map(r => [r[0], r[col]]);
+    const last = pts[pts.length - 1];
+    document.getElementById("wStat").innerHTML =
+      `<span class="big">${last[1].toFixed(1)}</span> points in ${esc(fmtMonth(last[0]))} ` +
+      `<span class="chg">${change(pts, 1)} vs last month · ${change(pts, 12)} vs a year ago</span>`;
+    lineChart(document.getElementById("wChart"), pts, v => v.toFixed(0));
+  };
+  sel.addEventListener("change", show); show();
+  document.getElementById("wSrc").innerHTML =
+    `Source: <a href="${esc(d.source_url)}" target="_blank" rel="noopener">${esc(d.source)}</a>. Last 5 years shown. Data checked ${esc(d.updated)}.`;
+}).catch(() => { document.getElementById("wStat").textContent = "World price data could not be loaded right now."; });
+
+/* Nigeria: WFP retail prices */
+fetch("data/nigeria_prices.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+  const names = Object.keys(d.series), sel = document.getElementById("ngSel");
+  sel.innerHTML = names.map(n => `<option>${esc(n)}</option>`).join("");
+  const pref = names.find(n => /^maize/i.test(n)) || names[0]; sel.value = pref;
+  const show = () => {
+    const pts = d.series[sel.value].slice(-36), last = pts[pts.length - 1];
+    document.getElementById("ngStat").innerHTML =
+      `<span class="big">${naira(last[1])}</span> in ${esc(fmtMonth(last[0]))} ` +
+      `<span class="chg">${change(pts, 1)} vs previous month · ${change(pts, 12)} vs a year earlier</span>`;
+    lineChart(document.getElementById("ngChart"), pts, naira);
+  };
+  sel.addEventListener("change", show); show();
+  document.getElementById("ngSrc").innerHTML =
+    `${esc(d.note)} Source: <a href="${esc(d.source_url)}" target="_blank" rel="noopener">${esc(d.source)}</a>. Last 3 years shown. Data checked ${esc(d.updated)}.`;
+}).catch(() => {
+  document.getElementById("ngSel").style.display = "none";
+  document.getElementById("ngStat").innerHTML = `<span class="pending">Nigeria market prices will appear here after the first weekly data update.</span>`;
+  document.getElementById("ngSrc").innerHTML = `Source: WFP market monitoring, via the <a href="https://data.humdata.org/dataset/wfp-food-prices-for-nigeria" target="_blank" rel="noopener">Humanitarian Data Exchange</a>.`;
+});
+}
+</script>
+<section id="latest-posts" class="level2">
+<h2 class="anchored" data-anchor-id="latest-posts">Latest posts</h2>
 <p>Notes on farming in Nigeria, lessons from the field and the classroom, and quick insights from agricultural data.</p>
 
 
 
+</section>
 
 <div class="quarto-listing quarto-listing-container-default" id="listing-listing">
 <div class="listing-actions-group">
@@ -275,7 +404,7 @@ Dec 18, 2026
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-categories="bGl2ZXN0b2NrJTJDcmVzZWFyY2glMkNyYWJiaXRz" data-listing-date-sort="1797570000000" data-listing-file-modified-sort="1797614026846" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="309">
+<div class="quarto-post image-right" data-index="1" data-categories="bGl2ZXN0b2NrJTJDcmVzZWFyY2glMkNyYWJiaXRz" data-listing-date-sort="1797570000000" data-listing-file-modified-sort="1798316132210" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="324">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="./posts/roselle-rabbits/index.html" class="no-external-icon">Roselle in rabbit feed: my undergraduate research</a>
@@ -334,13 +463,18 @@ Dec 18, 2026
 </div></main> <!-- /main -->
 <footer class="site-footer">
   <div class="cols">
+    <div class="brand">
+      <img src="images/brand/logo-light.svg" alt="Modupe logo: a rabbit with a leaf ear" width="76" height="76">
+      <div>
+        <span class="brand-name">Modupe</span>
+        <span class="brand-tag">Agriculture &amp; Animal Science</span>
+      </div>
+    </div>
     <div>
       <h5>Quick links</h5>
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="experience.html">Experience</a></li>
-        <li><a href="education.html">Education &amp; Training</a></li>
-        <li><a href="skills.html">Skills</a></li>
         <li><a href="gallery.html">Gallery</a></li>
         <li><a href="blog.html">Blog</a></li>
         <li><a href="contact.html">Contact</a></li>
@@ -352,17 +486,27 @@ Dec 18, 2026
         <li><a href="mailto:modupertajudeen@gmail.com">modupertajudeen@gmail.com</a></li>
         <li><a href="https://www.linkedin.com/in/rashidat-tajudeen" target="_blank">linkedin.com/in/rashidat-tajudeen</a></li>
         <li><a href="https://github.com/Moduper" target="_blank">github.com/Moduper</a></li>
-        <li>Ogun State, Nigeria</li>
+        <li>Lagos State, Nigeria</li>
       </ul>
     </div>
   </div>
   <div class="copy">© 2026 Rashidat Oluwamodupe Tajudeen</div>
 </footer>
 <script>
-  // Move the footer to the end of the page so it spans the full width
+  // Move the footer to the end of the page so it spans the full width,
+  // and fix relative links on pages inside sub-folders (blog posts)
   document.addEventListener("DOMContentLoaded", function () {
     var f = document.querySelector(".site-footer");
-    if (f) document.body.appendChild(f);
+    if (!f) return;
+    document.body.appendChild(f);
+    var root = document.querySelector('meta[name="quarto:offset"]');
+    var off = root ? root.getAttribute("content") : "./";
+    if (off && off !== "./") {
+      f.querySelectorAll('a[href$=".html"], img[src^="images/"]').forEach(function (el) {
+        var attr = el.tagName === "IMG" ? "src" : "href";
+        el.setAttribute(attr, off + el.getAttribute(attr));
+      });
+    }
   });
 </script>
 <script id="quarto-html-after-body" type="application/javascript">

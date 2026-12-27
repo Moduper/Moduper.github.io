@@ -15,9 +15,9 @@ title: "Experience"
 - Supported fish farming: feeding, and sorting fish by size to optimise growth conditions
 
 ::: {.photos}
-![](images/gallery/greenhouse-care.jpg){fig-alt="Tending seedlings in the greenhouse"}
+![](images/gallery/greenhouse-care.jpg){fig-alt="Tending to fruiting bell pepper"}
 ![](images/gallery/greenhouse-pepper-fruit.jpg){fig-alt="Pepper plant setting fruit"}
-![](images/gallery/greenhouse-seedlings.jpg){fig-alt="Seedlings in poly bags"}
+![](images/gallery/greenhouse-seedlings.jpg){fig-alt="Bell pepper growing in poly bags"}
 :::
 :::
 
@@ -25,14 +25,17 @@ title: "Experience"
 
 ::: {.entry}
 ### Volunteer, Lagos Food Bank
-[Lagos, Nigeria · 2026 – present]{.meta}
+[Lagos, Nigeria · Jul 2026 – present]{.meta}
 
-Supporting the Lagos Food Bank's work to get food to families and communities in need.
+- Took part in 11 food distribution and outreach events between July and December 2026
+- Supported TEFAP food distributions, helping prepare and hand out food boxes to families and communities in need
+- Joined EDUFOOD programme outreaches in December 2026
+- Took part in an outreach to communities reached through Sagbokoji Jetty
 
 ::: {.photos}
-![](images/gallery/foodbank-volunteer.jpg){fig-alt="Volunteering with the Lagos Food Bank"}
-![](images/gallery/foodbank-venue.jpg){fig-alt="At a Lagos Food Bank venue"}
-![](images/gallery/community-event.jpg){fig-alt="With fellow volunteers"}
+![](images/gallery/foodbank-sagbokoji-jetty.jpg){fig-alt="Arriving at Sagbokoji Jetty for a food distribution outreach"}
+![](images/gallery/foodbank-handing-out.jpg){fig-alt="Handing out food boxes"}
+![](images/gallery/foodbank-boxes.jpg){fig-alt="Food boxes ready for distribution"}
 :::
 :::
 
@@ -49,7 +52,7 @@ Supporting the Lagos Food Bank's work to get food to families and communities in
 ::: {.photos}
 ![](images/gallery/teaching-students.jpg){fig-alt="With her pupils"}
 ![](images/gallery/teaching-school.jpg){fig-alt="Pupils and staff during teaching practice"}
-![](images/gallery/teaching-staff.jpg){fig-alt="With fellow teachers"}
+![](images/gallery/teaching-staff.jpg){fig-alt="With fellow student teachers"}
 :::
 :::
 

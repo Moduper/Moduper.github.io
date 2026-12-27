@@ -24,7 +24,7 @@ title: "Education & Training"
 ### Effect of graded Roselle (*Hibiscus sabdariffa*) on the performance, blood profile and nutrient digestibility of weaner rabbits
 [Supervisor: Dr. A.S. Oyegunwa · Tai Solarin University of Education]{.meta}
 
-Explored natural, health-boosting alternatives to synthetic antibiotics in livestock feed. [Read more on the blog →](posts/roselle-rabbits/index.qmd)
+Explored natural, health-boosting alternatives to synthetic antibiotics in livestock feed. [Read more on the blog →](posts/roselle-rabbits/index.qmd) · [Verify project record (ESMAT)](http://esmat.ned.gov.ng/ai/esmat/verify-ndn.php)
 :::
 
 ## Workshops, training & conferences
@@ -32,7 +32,13 @@ Explored natural, health-boosting alternatives to synthetic antibiotics in lives
 ::: {.entry}
 ### NYSC 2026 Batch C Stream 1: In-camp SAED training (Agro-Allied)
 [Oct 2026]{.meta}
-Food processing, fish farming, feed production, poultry and piggery.
+Three-week orientation camp at NYSC Delta State Camp, Issele-Uku, with in-camp SAED training in food processing, fish farming, feed production, poultry and piggery, alongside daily drills and the obstacle course.
+
+::: {.photos}
+![](images/gallery/nysc-rope-net.jpg){fig-alt="Rope net climb at NYSC camp"}
+![](images/gallery/nysc-tunnel.jpg){fig-alt="Tunnel obstacle at NYSC camp"}
+![](images/gallery/nysc-balance-sky.jpg){fig-alt="Balance beam drill at NYSC camp"}
+:::
 :::
 
 ::: {.entry}
